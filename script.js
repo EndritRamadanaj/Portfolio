@@ -1,235 +1,240 @@
-// Three.js Scene Setup
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({
-    canvas: document.getElementById('canvas-bg'),
-    alpha: true,
-    antialias: true
-});
-
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-// Create floating particles
-const particlesGeometry = new THREE.BufferGeometry();
-const particlesCount = 1000;
-const positions = new Float32Array(particlesCount * 3);
-
-for (let i = 0; i < particlesCount * 3; i++) {
-    positions[i] = (Math.random() - 0.5) * 50;
+// =========================================================
+// EmailJS (library is loaded with `defer` before this file)
+// =========================================================
+if (window.emailjs) {
+    emailjs.init({ publicKey: "fLbGgjggEjVeQzR7r" });
 }
 
-particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+// =========================================================
+// Navigation
+// =========================================================
+const header = document.querySelector('.site-header');
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.getElementById('navLinks');
 
-const particlesMaterial = new THREE.PointsMaterial({
-    size: 0.05,
-    color: 0x00ffff,
-    transparent: true,
-    opacity: 0.6,
-    blending: THREE.AdditiveBlending
-});
-
-const particles = new THREE.Points(particlesGeometry, particlesMaterial);
-scene.add(particles);
-
-// Create rotating torus
-const torusGeometry = new THREE.TorusGeometry(3, 0.5, 16, 100);
-const torusMaterial = new THREE.MeshStandardMaterial({
-    color: 0xff00ff,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.3
-});
-
-const torus = new THREE.Mesh(torusGeometry, torusMaterial);
-scene.add(torus);
-
-// Lighting
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-scene.add(ambientLight);
-
-const pointLight = new THREE.PointLight(0x00ffff, 1);
-pointLight.position.set(5, 5, 5);
-scene.add(pointLight);
-
-camera.position.z = 10;
-
-// Animation function
-function animate() {
-    requestAnimationFrame(animate);
-    particles.rotation.y += 0.001;
-    particles.rotation.x += 0.0005;
-    torus.rotation.x += 0.005;
-    torus.rotation.y += 0.005;
-    renderer.render(scene, camera);
+function setMenu(open) {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    navLinks.classList.toggle('is-open', open);
 }
 
-animate();
-
-// Handle resize
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+menuToggle.addEventListener('click', () => {
+    setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
 });
 
-// Navigation functions
-function showSection(sectionId) {
-    const sections = document.querySelectorAll('section');
-    const navButtons = document.querySelectorAll('.nav-menu button');
-    
-    sections.forEach(section => {
-        section.classList.remove('active');
+// Close the mobile menu after choosing a link, on Escape, or on outside click
+navLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMenu(false);
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuToggle.focus();
+    }
+});
+
+document.addEventListener('click', (e) => {
+    if (!header.contains(e.target)) setMenu(false);
+});
+
+
+// Mark the nav link of the section currently in view
+const linkFor = new Map(
+    [...navLinks.querySelectorAll('a')].map((a) => [a.getAttribute('href').slice(1), a])
+);
+
+if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            linkFor.forEach((a) => a.removeAttribute('aria-current'));
+            const link = linkFor.get(entry.target.id);
+            if (link) link.setAttribute('aria-current', 'true');
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s));
+}
+
+// =========================================================
+// Scroll-driven motion
+// One rAF-throttled scroll handler drives everything below.
+// With prefers-reduced-motion, nothing moves: CSS shows the
+// finished, static state.
+// =========================================================
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+
+const scene = document.querySelector('.scene');
+
+// Illustrations that play along with scroll: --p goes 0 -> 1 from the
+// moment one enters the bottom of the screen until its centre is 60%
+// of the way down.
+const progressEls = [...document.querySelectorAll('[data-progress]')];
+
+let ticking = false;
+
+function update() {
+    ticking = false;
+    const vh = window.innerHeight;
+
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+
+    if (reduceMotion.matches) {
+        progressEls.forEach((el) => el.style.removeProperty('--p'));
+        scene.style.removeProperty('--open');
+        return;
+    }
+
+    progressEls.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) return; // far off screen: skip
+        const p = clamp((vh - r.top) / (vh * 0.4 + r.height * 0.5));
+        el.style.setProperty('--p', p.toFixed(3));
     });
-    
-    navButtons.forEach(button => {
-        button.classList.remove('active');
-    });
-    
-    document.getElementById(sectionId).classList.add('active');
-    
-    navButtons.forEach(button => {
-        if (button.textContent.toLowerCase() === sectionId) {
-            button.classList.add('active');
+
+    // Scene: the lid opens as the laptop comes into view.
+    const rect = scene.getBoundingClientRect();
+    const open = clamp((vh - rect.top) / (vh * 0.75));
+    scene.style.setProperty('--open', open.toFixed(3));
+}
+
+function requestUpdate() {
+    if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+    }
+}
+
+window.addEventListener('scroll', requestUpdate, { passive: true });
+window.addEventListener('resize', requestUpdate);
+reduceMotion.addEventListener('change', requestUpdate);
+update();
+
+// Headlines marked [data-reveal] slide in line by line, once.
+if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            obs.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -12% 0px' });
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
+} else {
+    document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+}
+
+// =========================================================
+// Contact form (validation + EmailJS)
+// =========================================================
+const contactForm = document.getElementById('contactForm');
+const submitBtn = contactForm.querySelector('.submit-btn');
+const submitLabel = submitBtn.querySelector('.submit-btn__label');
+const formMessage = document.getElementById('formMessage');
+const FALLBACK_EMAIL = 'endritramadanaj@hotmail.com';
+
+const fields = {
+    name: {
+        input: document.getElementById('name'),
+        check: (v) => (!v ? 'Please enter your name.' : v.length < 2 ? 'Name must be at least 2 characters.' : ''),
+    },
+    email: {
+        input: document.getElementById('email'),
+        check: (v) => (!v ? 'Please enter your email address.' : !isValidEmail(v) ? 'Please enter a valid email address.' : ''),
+    },
+    message: {
+        input: document.getElementById('message'),
+        check: (v) => (!v ? 'Please enter a message.' : v.length < 10 ? 'Message must be at least 10 characters.' : ''),
+    },
+};
+
+function setFieldError(field, text) {
+    const errorEl = document.getElementById(field.input.getAttribute('aria-describedby'));
+    errorEl.textContent = text;
+    if (text) field.input.setAttribute('aria-invalid', 'true');
+    else field.input.removeAttribute('aria-invalid');
+}
+
+// Clear a field's error as soon as it is fixed
+Object.values(fields).forEach((field) => {
+    field.input.addEventListener('input', () => {
+        if (field.input.getAttribute('aria-invalid') === 'true') {
+            setFieldError(field, field.check(field.input.value.trim()));
         }
     });
-    
-    // Close mobile menu if open
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenu.style.display = 'none';
-}
-
-function toggleMobileMenu() {
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
-}
-
-// Form validation and submission
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    // Clear previous errors
-    clearErrors();
-    
-    // Get form values
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const message = document.getElementById('message').value.trim();
-    
-    let isValid = true;
-    
-    // Validate name
-    if (!name) {
-        showError('nameError', 'Name is required');
-        isValid = false;
-    } else if (name.length < 2) {
-        showError('nameError', 'Name must be at least 2 characters');
-        isValid = false;
-    }
-    
-    // Validate email
-    if (!email) {
-        showError('emailError', 'Email is required');
-        isValid = false;
-    } else if (!isValidEmail(email)) {
-        showError('emailError', 'Please enter a valid email address');
-        isValid = false;
-    }
-    
-    // Validate message
-    if (!message) {
-        showError('messageError', 'Message is required');
-        isValid = false;
-    } else if (message.length < 10) {
-        showError('messageError', 'Message must be at least 10 characters');
-        isValid = false;
-    }
-    
-    if (!isValid) return;
-    
-    // Disable submit button
-    const submitBtn = document.querySelector('.submit-btn');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-    
-    // Prepare email data
-    const templateParams = {
-        from_name: name,
-        from_email: email,
-        message: message,
-        to_name: 'Endrit'
-    };
-    
-    // Send email using EmailJS
-    emailjs.send('service_c5t4mad', 'template_gk7cc4n', templateParams)
-        .then(function(response) {
-            showFormMessage('Message sent successfully!', 'success');
-            document.getElementById('contactForm').reset();
-        }, function(error) {
-            console.error('EmailJS error:', error);
-            showFormMessage('Failed to send message. Please try again.', 'error');
-        })
-        .finally(() => {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Message';
-        });
 });
 
-// Helper functions for form validation
-function showError(elementId, message) {
-    const errorElement = document.getElementById(elementId);
-    errorElement.textContent = message;
+function showFormMessage(text, type, withEmailLink = false) {
+    formMessage.className = `form-message is-${type}`;
+    formMessage.textContent = text;
+    if (withEmailLink) {
+        const link = document.createElement('a');
+        link.href = `mailto:${FALLBACK_EMAIL}`;
+        link.textContent = FALLBACK_EMAIL;
+        formMessage.append(' ', link, '.');
+    }
 }
 
-function clearErrors() {
-    const errorElements = document.querySelectorAll('.error-message');
-    errorElements.forEach(element => {
-        element.textContent = '';
-    });
-    const formMessage = document.getElementById('formMessage');
+function setSending(sending) {
+    submitBtn.disabled = sending;
+    submitLabel.textContent = sending ? 'Sending…' : 'Send message';
+}
+
+contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
     formMessage.textContent = '';
     formMessage.className = 'form-message';
-}
+
+    // Validate every field, then focus the first one with a problem
+    let firstInvalid = null;
+    Object.values(fields).forEach((field) => {
+        const error = field.check(field.input.value.trim());
+        setFieldError(field, error);
+        if (error && !firstInvalid) firstInvalid = field.input;
+    });
+    if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+    }
+
+    // Spam trap filled in: pretend it worked and send nothing
+    if (document.getElementById('company').value) {
+        showFormMessage('Thanks, your message has been sent.', 'success');
+        contactForm.reset();
+        return;
+    }
+
+    if (!window.emailjs) {
+        showFormMessage('The form could not load. Please email me directly at', 'error', true);
+        return;
+    }
+
+    setSending(true);
+
+    const templateParams = {
+        from_name: fields.name.input.value.trim(),
+        from_email: fields.email.input.value.trim(),
+        message: fields.message.input.value.trim(),
+        to_name: 'Endrit',
+    };
+
+    emailjs.send('service_c5t4mad', 'template_gk7cc4n', templateParams)
+        .then(() => {
+            showFormMessage('Thanks, your message has been sent.', 'success');
+            contactForm.reset();
+        }, (error) => {
+            console.error('EmailJS error:', error);
+            showFormMessage('The message could not be sent. Please try again, or email me directly at', 'error', true);
+        })
+        .finally(() => setSending(false));
+});
 
 function isValidEmail(email) {
     const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return re.test(String(email).toLowerCase());
 }
 
-function showFormMessage(message, type) {
-    const formMessage = document.getElementById('formMessage');
-    formMessage.textContent = message;
-    formMessage.className = `form-message ${type}`;
-    
-    // Auto-hide success messages after 5 seconds
-    if (type === 'success') {
-        setTimeout(() => {
-            formMessage.textContent = '';
-            formMessage.className = 'form-message';
-        }, 5000);
-    }
-}
-
-// Initialize navigation
-document.addEventListener('DOMContentLoaded', function() {
-    // Set up navigation
-    const navButtons = document.querySelectorAll('.nav-menu button');
-    navButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const sectionId = this.textContent.toLowerCase();
-            showSection(sectionId);
-        });
-    });
-    
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function(e) {
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        
-        if (mobileMenu.style.display === 'block' && 
-            !mobileMenu.contains(e.target) && 
-            !mobileMenuBtn.contains(e.target)) {
-            mobileMenu.style.display = 'none';
-        }
-    });
-});
+// Keep the footer year current
+document.getElementById('year').textContent = new Date().getFullYear();

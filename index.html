@@ -3,146 +3,426 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Endrit Ramadanaj - Software Developer</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <link rel="stylesheet" href="style.css">
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function() {
-            emailjs.init({
-                publicKey: "fLbGgjggEjVeQzR7r",
-            });
-        })();
+    <title>Endrit Ramadanaj - Lead Software Engineer</title>
+    <meta name="description" content="Lead Software Engineer in Kosovo: full-stack development, AI integration, and Oracle Cloud infrastructure. Freelance A/B testing and conversion optimization.">
+    <meta name="author" content="Endrit Ramadanaj">
+    <!-- [PLACEHOLDER] Live address. Update these absolute URLs if the site moves to a custom domain. -->
+    <link rel="canonical" href="https://endritramadanaj.github.io/Portfolio/">
+
+    <!-- Open Graph (LinkedIn, Slack, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Endrit Ramadanaj">
+    <meta property="og:title" content="Endrit Ramadanaj - Lead Software Engineer">
+    <meta property="og:description" content="Full-stack development, AI integration, and Oracle Cloud infrastructure. Freelance A/B testing and conversion optimization.">
+    <meta property="og:url" content="https://endritramadanaj.github.io/Portfolio/">
+    <meta property="og:image" content="https://endritramadanaj.github.io/Portfolio/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Endrit Ramadanaj, Lead Software Engineer. Software, end to end. Built and shipped.">
+    <meta property="og:locale" content="en_US">
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Endrit Ramadanaj - Lead Software Engineer">
+    <meta name="twitter:description" content="Full-stack development, AI integration, and Oracle Cloud infrastructure. Freelance A/B testing and conversion optimization.">
+    <meta name="twitter:image" content="https://endritramadanaj.github.io/Portfolio/assets/og-image.png">
+    <meta name="twitter:image:alt" content="Endrit Ramadanaj, Lead Software Engineer. Software, end to end. Built and shipped.">
+
+    <!-- Structured data: who this site is about -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Endrit Ramadanaj",
+        "jobTitle": "Lead Software Engineer",
+        "url": "https://endritramadanaj.github.io/Portfolio/",
+        "image": "https://endritramadanaj.github.io/Portfolio/assets/og-image.png",
+        "address": { "@type": "PostalAddress", "addressLocality": "Pristina", "addressCountry": "XK" },
+        "worksFor": { "@type": "Organization", "name": "Cloudarina" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University for Business and Technology (UBT)" },
+        "knowsLanguage": ["en", "de", "sq"],
+        "knowsAbout": ["Full-stack development", "C#", ".NET", "Angular", "React", "AI integration", "Oracle Cloud Infrastructure", "A/B testing", "Conversion rate optimization"],
+        "sameAs": [
+            "https://github.com/EndritRamadanaj",
+            "https://www.linkedin.com/in/endrit-ramadanaj-5a5387230/"
+        ]
+    }
     </script>
+
+    <meta name="theme-color" content="#F3EDE2">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body>
-    <canvas id="canvas-bg"></canvas>
-    
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo">ER</div>
-            <div class="nav-menu">
-                <button onclick="showSection('home')" class="active">Home</button>
-                <button onclick="showSection('about')">About</button>
-                <button onclick="showSection('projects')">Projects</button>
-                <button onclick="showSection('contact')">Contact</button>
-            </div>
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main">
+            <a class="logo" href="#home" aria-label="Endrit Ramadanaj, back to top">ER</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a class="btn-pill" href="#contact">
+                Get in touch
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+                <span class="visually-hidden">Menu</span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
             </button>
-        </div>
-        <div class="mobile-menu" id="mobileMenu">
-            <button onclick="showSection('home'); toggleMobileMenu()">Home</button>
-            <button onclick="showSection('about'); toggleMobileMenu()">About</button>
-            <button onclick="showSection('projects'); toggleMobileMenu()">Projects</button>
-            <button onclick="showSection('contact'); toggleMobileMenu()">Contact</button>
-        </div>
-    </nav>
-    
-    <!-- Home Section -->
-    <section id="home" class="active">
-        <div class="container">
-            <h1>Endrit Ramadanaj</h1>
-            <p class="subtitle">Software Developer</p>
-            <p class="description">Crafting immersive digital experiences with modern web technologies</p>
-            <div class="cta-buttons">
-                <button class="btn-primary" onclick="showSection('projects')">View Projects</button>
-                <button class="btn-secondary" onclick="showSection('contact')">Get in Touch</button>
-            </div>
-        </div>
-    </section>
-    
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <p>I'm a passionate software engineer specializing in creating innovative and user-centric digital solutions. With expertise in modern web technologies, I transform ideas into immersive experiences.</p>
-                <p>My approach combines technical excellence with creative problem-solving, ensuring every project not only meets but exceeds expectations.</p>
-                <div class="skills-grid">
-                    <div class="skill-card">C#</div>
-                    <div class="skill-card">.NET</div>
-                    <div class="skill-card">Javascript</div>
-                    <div class="skill-card">Angular</div>
-                    <div class="skill-card">jQuery</div>
-                    <div class="skill-card">HTML</div>
-                    <div class="skill-card">CSS</div>
-                    <div class="skill-card">SQL</div>
-                    <div class="skill-card">Automation</div>
-                    <div class="skill-card">GitHub</div>
-                    <div class="skill-card">Jira</div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- Home Section -->
+        <section id="home" class="section hero" aria-labelledby="hero-title">
+            <div class="container">
+                <p class="eyebrow">Endrit Ramadanaj &middot; Lead Software Engineer &middot; Kosovo</p>
+                <h1 id="hero-title" class="display">
+                    <span class="line" style="--i: 0"><span class="line__inner">Software, end to end.</span></span>
+                    <span class="line line--muted" style="--i: 1"><span class="line__inner">Built and shipped.</span></span>
+                </h1>
+                <p class="lede">I lead full-stack development, integrate AI into production applications, and run infrastructure on Oracle Cloud. I also take on freelance A/B testing and conversion-optimization work.</p>
+                <div class="hero__actions">
+                    <a class="btn-pill" href="#projects">
+                        View projects
+                        <span class="arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a class="link-arrow" href="assets/Endrit-Ramadanaj-CV.pdf" download="Endrit-Ramadanaj-CV.pdf" type="application/pdf"><span class="link-arrow__label">Download CV</span><span class="visually-hidden"> (PDF, 244 KB)</span> <span class="arrow arrow--down" aria-hidden="true">&darr;</span></a>
                 </div>
             </div>
-        </div>
-    </section>
-    
-    <!-- Projects Section -->
-    <section id="projects">
-        <div class="container">
-            <h2 style="text-align: center;">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Reactivities</h3>
-                    <p>A social activities management app using React and .NET.</p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">.NET</span>
-                        <span class="tech-tag">SQLite</span>
+        </section>
+
+        <!-- Scene: the site on a laptop.
+             [PLACEHOLDER] Swap for a real photo when available: keep the figure,
+             replace .scene__stage with a <picture>, and keep width/height set. -->
+        <figure class="scene">
+            <div class="scene__stage">
+                <div class="laptop">
+                    <div class="laptop__lid">
+                        <div class="laptop__screen">
+                            <img src="assets/site-screen-1280.webp"
+                                 srcset="assets/site-screen-640.webp 640w, assets/site-screen-1280.webp 1280w"
+                                 sizes="(max-width: 720px) 90vw, 860px"
+                                 width="1280" height="800"
+                                 loading="lazy" decoding="async"
+                                 alt="This portfolio's home page, open on a laptop screen.">
+                        </div>
                     </div>
+                    <div class="laptop__base" aria-hidden="true"></div>
                 </div>
-                <div class="project-card">
-                    <h3>DatingApp</h3>
-                    <p>A dating application built with Angular and .NET.</p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Angular</span>
-                        <span class="tech-tag">.NET</span>
-                        <span class="tech-tag">MySQL</span>
+            </div>
+            <figcaption class="scene__caption">Designed and built by Endrit Ramadanaj.</figcaption>
+        </figure>
+
+        <!-- 01 - About -->
+        <section id="about" class="section brief" aria-labelledby="about-title">
+            <div class="container brief__grid">
+                <div class="brief__text">
+                    <p class="brief__label"><span class="brief__num">01</span> About</p>
+                    <h2 id="about-title" class="display-2" data-reveal>
+                        <span class="line" style="--i: 0"><span class="line__inner">Full-stack lead.</span></span>
+                        <span class="line line--muted" style="--i: 1"><span class="line__inner">Based in Kosovo.</span></span>
+                    </h2>
+                    <div class="brief__body">
+                        <p>I'm Endrit Ramadanaj. I build web applications across the full stack: data, APIs, and the interfaces people use.</p>
+                        <p>As a lead, I also guide technical decisions and support the team from planning through delivery.</p>
                     </div>
+                    <dl class="skills">
+                        <div class="skills__row"><dt>Backend</dt><dd>C#, .NET, SQL Server, PostgreSQL</dd></div>
+                        <div class="skills__row"><dt>Frontend</dt><dd>JavaScript, TypeScript, Angular, RxJS, jQuery, React, HTML, CSS/SCSS</dd></div>
+                        <div class="skills__row"><dt>Cloud &amp; AI</dt><dd>Oracle Cloud (OCI), AWS, Cloudflare, Docker, Portainer, AI integration</dd></div>
+                        <div class="skills__row"><dt>Optimization</dt><dd>A/B testing, conversion optimization</dd></div>
+                        <div class="skills__row"><dt>Tooling</dt><dd>GitHub, Jira, Playwright, Selenium, xUnit, NUnit, Jasmine/Karma</dd></div>
+                    </dl>
                 </div>
-                <div class="project-card">
-                    <h3>CarBidsXpress</h3>
-                    <p>An auction app with microservices architecture, Docker, and Kubernetes.</p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">NextJs</span>
-                        <span class="tech-tag">.NET</span>
-                        <span class="tech-tag">PostgreSQL</span>
+                <div class="brief__art art-stack" data-progress aria-hidden="true">
+                    <div class="art-stack__pile">
+                        <div class="plate plate--top" style="--i: 2"><span>Interface</span></div>
+                        <div class="plate plate--mid" style="--i: 1"><span>API</span></div>
+                        <div class="plate plate--base" style="--i: 0"><span>Database</span></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-    
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <h2 style="text-align: center;">Let's Connect</h2>
-            <form id="contactForm" class="contact-form">
-                <div class="form-group">
-                    <input type="text" id="name" name="name" placeholder="Your Name" required>
-                    <div class="error-message" id="nameError"></div>
+        </section>
+
+        <!-- 02 - Cloud -->
+        <section id="cloud" class="section brief brief--flip" aria-labelledby="cloud-title">
+            <div class="container brief__grid">
+                <div class="brief__text">
+                    <p class="brief__label"><span class="brief__num">02</span> Cloud infrastructure</p>
+                    <h2 id="cloud-title" class="display-2" data-reveal>
+                        <span class="line" style="--i: 0"><span class="line__inner">Reliable infrastructure.</span></span>
+                        <span class="line line--muted" style="--i: 1"><span class="line__inner">On Oracle Cloud.</span></span>
+                    </h2>
+                    <div class="brief__body">
+                        <p>I set up and maintain infrastructure on Oracle Cloud Infrastructure (OCI), so applications run in a stable, well-managed production environment.</p>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <input type="email" id="email" name="email" placeholder="Your Email" required>
-                    <div class="error-message" id="emailError"></div>
+                <div class="brief__art art-cloud" data-progress aria-hidden="true">
+                    <svg class="art-cloud__puff art-cloud__puff--small" viewBox="0 0 120 60"><path d="M22 50h76a18 18 0 0 0 0-36 24 24 0 0 0-44-6A20 20 0 0 0 22 50Z"/></svg>
+                    <div class="art-cloud__ride">
+                        <div class="mini-window">
+                            <div class="mini-window__bar"><i></i><i></i><i></i></div>
+                            <div class="mini-window__body"><b></b><b></b><b class="is-short"></b><span class="mini-window__btn"></span></div>
+                        </div>
+                        <svg class="art-cloud__puff art-cloud__puff--main" viewBox="0 0 120 60"><path d="M22 50h76a18 18 0 0 0 0-36 24 24 0 0 0-44-6A20 20 0 0 0 22 50Z"/></svg>
+                    </div>
+                    <svg class="art-cloud__puff art-cloud__puff--tiny" viewBox="0 0 120 60"><path d="M22 50h76a18 18 0 0 0 0-36 24 24 0 0 0-44-6A20 20 0 0 0 22 50Z"/></svg>
                 </div>
-                <div class="form-group">
-                    <textarea id="message" name="message" placeholder="Your Message" required></textarea>
-                    <div class="error-message" id="messageError"></div>
-                </div>
-                <button type="submit" class="submit-btn">Send Message</button>
-                <div id="formMessage" class="form-message"></div>
-            </form>
-            <div class="social-links">
-                <a href="https://github.com/EndritRamadanaj" target="_blank" class="social-link">G</a>
-                <a href="https://www.linkedin.com/in/endrit-ramadanaj-5a5387230/" target="_blank" class="social-link">L</a>
-                <a href="mailto:endritramadanaj@hotmail.com" class="social-link">E</a>
             </div>
+        </section>
+
+        <!-- 03 - AI -->
+        <section id="ai" class="section brief" aria-labelledby="ai-title">
+            <div class="container brief__grid">
+                <div class="brief__text">
+                    <p class="brief__label"><span class="brief__num">03</span> AI integration</p>
+                    <h2 id="ai-title" class="display-2" data-reveal>
+                        <span class="line" style="--i: 0"><span class="line__inner">Practical AI.</span></span>
+                        <span class="line line--muted" style="--i: 1"><span class="line__inner">Built into real products.</span></span>
+                    </h2>
+                    <div class="brief__body">
+                        <p>I integrate AI models into applications, focusing on features with a clear purpose that fit cleanly into the existing architecture.</p>
+                    </div>
+                </div>
+                <div class="brief__art art-flow" data-progress aria-hidden="true">
+                    <div class="flow">
+                        <div class="flow__node" style="--i: 0"><span class="flow__kicker">Input</span><span class="flow__name">User request</span></div>
+                        <span class="flow__link" style="--i: 0.6"></span>
+                        <div class="flow__node flow__node--model" style="--i: 1.2"><span class="flow__kicker">Model</span><span class="flow__name">AI service</span></div>
+                        <span class="flow__link" style="--i: 1.8"></span>
+                        <div class="flow__node" style="--i: 2.4"><span class="flow__kicker">Output</span><span class="flow__name">Product feature</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 - Conversion -->
+        <section id="convert" class="section brief brief--flip" aria-labelledby="convert-title">
+            <div class="container brief__grid">
+                <div class="brief__text">
+                    <p class="brief__label"><span class="brief__num">04</span> Conversion optimization</p>
+                    <h2 id="convert-title" class="display-2" data-reveal>
+                        <span class="line" style="--i: 0"><span class="line__inner">Data-led decisions.</span></span>
+                        <span class="line line--muted" style="--i: 1"><span class="line__inner">Through A/B testing.</span></span>
+                    </h2>
+                    <div class="brief__body">
+                        <p>As a freelancer, I develop A/B tests and conversion-optimization changes: building variants, launching experiments, and implementing the version that performs better.</p>
+                    </div>
+                </div>
+                <div class="brief__art art-ab" data-progress aria-hidden="true">
+                    <div class="art-ab__pair">
+                        <div class="art-ab__variant art-ab__variant--a">
+                            <span class="art-ab__tag">A</span>
+                            <span class="art-ab__btn">Sign up</span>
+                            <span class="art-ab__bar"></span>
+                        </div>
+                        <div class="art-ab__variant art-ab__variant--b">
+                            <span class="art-ab__tag">B</span>
+                            <span class="art-ab__btn">Start now &rarr;</span>
+                            <span class="art-ab__bar"></span>
+                            <span class="art-ab__win">&check;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 - Work -->
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="work-head">
+                    <p class="brief__label"><span class="brief__num">05</span> Work</p>
+                    <h2 id="projects-title" class="display-2" data-reveal>
+                        <span class="line" style="--i: 0"><span class="line__inner">Selected work.</span></span>
+                        <span class="line line--muted" style="--i: 1"><span class="line__inner">Products in production.</span></span>
+                    </h2>
+                </div>
+
+                <div class="work-list">
+                    <article class="work" aria-labelledby="work-qonterra">
+                        <div class="work__meta">
+                            <span class="work__company">Cloudarina</span>
+                            <span class="work__role">Lead Software Engineer</span>
+                            <span class="work__years">2024 &ndash; Present</span>
+                        </div>
+                        <div class="work__body">
+                            <h3 id="work-qonterra" class="work__title">Qonterra</h3>
+                            <p class="work__summary">A B2B platform for real-estate financial modelling and feasibility. Users set up a development project, the platform runs a full financial model, and returns cash flows, returns, dashboards, and reports.</p>
+                            <ul class="work__points">
+                                <li>Built the platform's AI features on Anthropic Claude: a multi-step pipeline that writes feasibility reports for projects and portfolios, AI-suggested model inputs, and project import from uploaded files.</li>
+                                <li>Led a full redesign of the product UI with dark and light themes, verified against the existing financial models so every output stayed identical.</li>
+                                <li>Worked on the calculation engine, portfolio roll-ups, and Excel and PowerPoint reporting.</li>
+                                <li>Set up Docker builds and GitHub Actions pipelines that publish to Oracle Cloud for multiple production environments.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>.NET</li><li>ASP.NET Core MVC</li><li>SQL Server</li><li>EF Core</li><li>SignalR</li><li>Hangfire</li><li>Anthropic Claude</li><li>Docker</li><li>GitHub Actions</li><li>Oracle Cloud</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="work" aria-labelledby="work-intulus">
+                        <div class="work__meta">
+                            <span class="work__company">Cloudarina</span>
+                            <span class="work__role">Lead Software Engineer</span>
+                            <span class="work__years">2026</span>
+                        </div>
+                        <div class="work__body">
+                            <h3 id="work-intulus" class="work__title">Intulus Property Terminal</h3>
+                            <p class="work__summary">The web application for a real-estate development platform, covering market intelligence, planning, and delivery modules.</p>
+                            <ul class="work__points">
+                                <li>Built the Node.js API with authentication, user roles, and project data on PostgreSQL.</li>
+                                <li>Replaced the prototype's static data with live market data imported from public open-data sources.</li>
+                                <li>Set up CI/CD: Docker images built in GitHub Actions, pushed to Oracle Cloud Container Registry, and deployed automatically.</li>
+                                <li>Contributing site search, plot selection, and map features to the next-generation platform in TypeScript and Next.js.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>JavaScript</li><li>Node.js</li><li>Fastify</li><li>Prisma</li><li>PostgreSQL</li><li>TypeScript</li><li>Next.js</li><li>nginx</li><li>Docker</li><li>Oracle Cloud</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="work" aria-labelledby="work-leap">
+                        <div class="work__meta">
+                            <span class="work__company">LEAP</span>
+                            <span class="work__role">Front-End Developer (Freelance/Contractor)</span>
+                            <span class="work__years">2026 &ndash; Present</span>
+                        </div>
+                        <div class="work__body">
+                            <h3 id="work-leap" class="work__title">A/B testing and conversion optimization</h3>
+                            <p class="work__summary">Experiments for major German and international companies, running on their live websites.</p>
+                            <ul class="work__points">
+                                <li>Developed A/B test variants in JavaScript and CSS on top of live production sites.</li>
+                                <li>Implemented variants from Figma designs and delivered experiments through Kameleoon.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>JavaScript</li><li>CSS</li><li>Kameleoon</li><li>Figma</li><li>A/B testing</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="work" aria-labelledby="work-spaxel">
+                        <div class="work__meta">
+                            <span class="work__company">Spaxel</span>
+                            <span class="work__role">Software Engineer</span>
+                            <span class="work__years">2023 &ndash; 2024</span>
+                        </div>
+                        <div class="work__body">
+                            <h3 id="work-spaxel" class="work__title">Spaxel Terminal</h3>
+                            <p class="work__summary">Self-service kiosks that let tenants reach a remote support team over live video, with an agent dashboard and an admin back office.</p>
+                            <ul class="work__points">
+                                <li>Built the kiosk announcements feature end to end: data model and API in ASP.NET Core, an admin screen in Angular for scheduling and targeting kiosks, and full-screen display on the kiosk.</li>
+                                <li>Added unit tests on both sides and improved the responsive layout of the agents' call-scheduling screens.</li>
+                                <li>Worked in a codebase spanning an Angular web app, an Electron desktop kiosk, real-time calls over SignalR, and Kubernetes deployments.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>.NET</li><li>ASP.NET Core</li><li>Angular</li><li>Electron</li><li>SignalR</li><li>MySQL</li><li>xUnit</li><li>Kubernetes</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="side" aria-labelledby="side-title">
+                    <h3 id="side-title" class="side__title">Side projects</h3>
+                    <p class="side__intro">Personal projects for exploring architectures and stacks. The code is on GitHub.</p>
+                    <ul class="side-list">
+                        <li class="side-item">
+                            <span class="side-item__name">CarBidsXpress</span>
+                            <span class="side-item__desc">Car auction platform built as .NET microservices for auctions, bidding, search, identity, and notifications, connected through RabbitMQ and gRPC, with a Next.js front end.</span>
+                            <a class="link-arrow" href="https://github.com/EndritRamadanaj/CarBidsXpress" target="_blank" rel="noopener"><span class="link-arrow__label">GitHub<span class="visually-hidden">: CarBidsXpress (opens in a new tab)</span></span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        </li>
+                        <li class="side-item">
+                            <span class="side-item__name">Reactivities</span>
+                            <span class="side-item__desc">Social activities app on Clean Architecture and CQRS, with a React and MobX front end and real-time features over SignalR.</span>
+                            <a class="link-arrow" href="https://github.com/EndritRamadanaj/Reactivities" target="_blank" rel="noopener"><span class="link-arrow__label">GitHub<span class="visually-hidden">: Reactivities (opens in a new tab)</span></span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        </li>
+                        <li class="side-item">
+                            <span class="side-item__name">DatingApp</span>
+                            <span class="side-item__desc">Dating app with an Angular front end, a .NET API, and real-time messaging over SignalR.</span>
+                            <a class="link-arrow" href="https://github.com/EndritRamadanaj/DatingApp" target="_blank" rel="noopener"><span class="link-arrow__label">GitHub<span class="visually-hidden">: DatingApp (opens in a new tab)</span></span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact" aria-labelledby="contact-title">
+            <div class="container contact__grid">
+                <div class="contact__intro">
+                    <p class="brief__label">Contact</p>
+                    <h2 id="contact-title" class="display-2" data-reveal>
+                        <span class="line" style="--i: 0"><span class="line__inner">Let's talk.</span></span>
+                        <span class="line line--muted" style="--i: 1"><span class="line__inner">Roles or projects.</span></span>
+                    </h2>
+                    <p class="brief__body">For engineering roles, freelance A/B testing, or conversion-optimization work, send a message or reach me directly.</p>
+                    <ul class="contact__links">
+                        <li>
+                            <span class="contact__kind">Email</span>
+                            <a href="mailto:endritramadanaj@hotmail.com">endritramadanaj@hotmail.com</a>
+                        </li>
+                        <li>
+                            <span class="contact__kind">LinkedIn</span>
+                            <a href="https://www.linkedin.com/in/endrit-ramadanaj-5a5387230/" target="_blank" rel="noopener">Endrit Ramadanaj<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        </li>
+                        <li>
+                            <span class="contact__kind">CV</span>
+                            <a class="link-arrow" href="assets/Endrit-Ramadanaj-CV.pdf" download="Endrit-Ramadanaj-CV.pdf" type="application/pdf"><span class="link-arrow__label">Download PDF</span><span class="visually-hidden"> (PDF, 244 KB)</span> <span class="arrow arrow--down" aria-hidden="true">&darr;</span></a>
+                        </li>
+                        <li>
+                            <span class="contact__kind">GitHub</span>
+                            <a href="https://github.com/EndritRamadanaj" target="_blank" rel="noopener">EndritRamadanaj<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        </li>
+                    </ul>
+                </div>
+
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameError">
+                        <p class="field__error" id="nameError"></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="emailError">
+                        <p class="field__error" id="emailError"></p>
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required aria-describedby="messageError"></textarea>
+                        <p class="field__error" id="messageError"></p>
+                    </div>
+                    <!-- Spam trap: hidden from people, bots tend to fill it in. -->
+                    <div class="field field--trap" aria-hidden="true">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn-pill submit-btn">
+                        <span class="submit-btn__label">Send message</span>
+                        <span class="arrow" aria-hidden="true">&rarr;</span>
+                    </button>
+                    <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <p>&copy; <span id="year">2026</span> Endrit Ramadanaj</p>
+            <a class="link-arrow" href="#home"><span class="link-arrow__label">Back to top</span> <span class="arrow arrow--up" aria-hidden="true">&uarr;</span></a>
         </div>
-    </section>
-    
-    <script src="script.js"></script>
+    </footer>
 </body>
 </html>
